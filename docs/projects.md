@@ -13,13 +13,13 @@ Every project has three levels. Everyone does the **core**. Finished early? Try 
 
 ## The seed experiment
 
-In Project 4, find the line `// randomSeed(42);` and remove the `//`. Upload, roll five
-times, and write the numbers down. Compare with a friend who did the same thing.
+In Project 4, find `const bool SEED_DEMO = false;` and change `false` to `true`. Upload,
+roll five times, and write the numbers down. Compare with a friend who did the same thing.
 
 - **What happened?** Every board rolled the same numbers in the same order.
 - **Why?** `randomSeed(42)` switches to a math formula. Same starting number (the seed),
   same formula, same answers. It only *looks* random.
-- **Put the `//` back.** Now the ESP32 measures tiny electrical noise inside the chip.
+- **Change it back to `false`.** Now the ESP32 measures tiny electrical noise inside the chip.
   Nobody can predict that, not even the chip.
 
 ## Take-home quests

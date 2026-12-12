@@ -10,6 +10,7 @@ printed on a NodeMCU-32S (38-pin). Only the kit's parts appear.
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "docs" / "img"
+BIG = False      # --slides: bigger part labels for projected slides
 
 LEFT = ["3V3", "EN", "VP", "VN", "34", "35", "32", "33", "25", "26",
         "27", "14", "12", "GND", "13", "SD2", "SD3", "CMD", "5V"]
@@ -93,14 +94,19 @@ def rail(svg, x_from, x_to):
 def led(svg, cx, cy, side_pin, color_name, fill, label):
     """LED to the left of the board: long leg (+) to the GPIO, short leg (-) to the rail."""
     py = pin_y("L", side_pin)
-    svg.wire([(pin_x("L"), py), (cx + 60, py), (cx + 60, cy), (cx + 22, cy)], COL[color_name])
-    svg.wire([(cx - 22, cy), (cx - 60, cy), (cx - 60, RAIL_Y)], COL["gnd"])
-    svg.dot(cx - 60, RAIL_Y, COL["gnd"])
+    lead = 90 if BIG else 60
+    svg.wire([(pin_x("L"), py), (cx + lead, py), (cx + lead, cy), (cx + 22, cy)], COL[color_name])
+    svg.wire([(cx - 22, cy), (cx - lead, cy), (cx - lead, RAIL_Y)], COL["gnd"])
+    svg.dot(cx - lead, RAIL_Y, COL["gnd"])
     svg.add(f'<circle cx="{cx}" cy="{cy}" r="20" fill="{fill}" stroke="#333" stroke-width="2"/>')
     svg.text(cx + 30, cy - 10, "+ long", 12, "start", "bold")
     svg.text(cx - 30, cy - 10, "- short", 12, "end", "bold")
-    svg.text(cx, cy + 42, label, 15, "middle", "bold")
-    svg.text(cx, cy + 60, f"GPIO {side_pin}", 13, "middle")
+    if BIG:
+        svg.text(cx, cy + 56, label, 30, "middle", "bold")
+        svg.text(cx, cy + 90, f"GPIO {side_pin}", 30, "middle", "bold", "#b5420a")
+    else:
+        svg.text(cx, cy + 42, label, 15, "middle", "bold")
+        svg.text(cx, cy + 60, f"GPIO {side_pin}", 13, "middle")
 
 
 def button(svg, cx, cy, gpio, color_name, label, gnd_x=None):
@@ -112,8 +118,12 @@ def button(svg, cx, cy, gpio, color_name, label, gnd_x=None):
     svg.dot(gx, RAIL_Y, COL["gnd"])
     svg.add(f'<rect x="{cx-26}" y="{cy-26}" width="52" height="52" rx="6" fill="#e9ecef" stroke="#333" stroke-width="2"/>')
     svg.add(f'<circle cx="{cx}" cy="{cy}" r="14" fill="{COL[color_name]}"/>')
-    svg.text(cx, cy + 46, label, 15, "middle", "bold")
-    svg.text(cx, cy + 64, f"GPIO {gpio}", 13, "middle")
+    if BIG:
+        svg.text(cx, cy + 60, label, 30, "middle", "bold")
+        svg.text(cx, cy + 94, f"GPIO {gpio}", 30, "middle", "bold", "#b5420a")
+    else:
+        svg.text(cx, cy + 46, label, 15, "middle", "bold")
+        svg.text(cx, cy + 64, f"GPIO {gpio}", 13, "middle")
 
 
 def oled(svg):
@@ -140,7 +150,10 @@ def oled(svg):
     y = y0 + 12
     svg.wire([(x0 + 12, y), (x0 - 8, y), (x0 - 8, 40), (895, 40), (895, RAIL_Y)], COL["gnd"])
     svg.dot(895, RAIL_Y, COL["gnd"])
-    svg.text(x0 + 115, y0 + 92, "OLED: GND, VCC->3V3, SCL->22, SDA->21", 13, "middle", "bold")
+    if BIG:
+        svg.text(x0 + 115, y0 + 104, "SDA 21 · SCL 22", 30, "middle", "bold", "#b5420a")
+    else:
+        svg.text(x0 + 115, y0 + 92, "OLED: GND, VCC->3V3, SCL->22, SDA->21", 13, "middle", "bold")
 
 
 def diagram(project):
@@ -149,7 +162,7 @@ def diagram(project):
     parts = []
     if project >= 2:
         used |= {("R", "4"), ("L", "25"), ("L", "GND")}
-        parts += [lambda: button(svg, 760, 354, "4", "roll", "ROLL"),
+        parts += [lambda: button(svg, 760, 400, "4", "roll", "ROLL"),
                   lambda: led(svg, 200, 200, "25", "white", "#f8f9fa", "White LED")]
     if project >= 3:
         used |= {("L", "3V3"), ("R", "21"), ("R", "22")}
@@ -161,18 +174,44 @@ def diagram(project):
         used |= {("R", "18")}
         parts += [lambda: button(svg, 680, 236, "18", "die", "DIE-TYPE", gnd_x=860)]
 
+    if project == 1:
+        used |= {("R", "2")}
+        board(svg, used)
+        y = pin_y("R", "2")
+        svg.wire([(pin_x("R") + 8, y), (640, y)], "#e8590c", 3)
+        svg.add(f'<circle cx="680" cy="{y}" r="22" fill="#4ea8de" stroke="#333" stroke-width="2"/>')
+        if BIG:
+            svg.text(715, y - 40, "Blue light", 30, "start", "bold")
+            svg.text(715, y + 50, "GPIO 2", 30, "start", "bold", "#b5420a")
+            out = svg.render()
+            return out.replace(f'viewBox="0 0 {W} {H}" width="{W}" height="{H}"',
+                               'viewBox="360 30 560 520" width="560" height="520"')
+        svg.text(715, y - 4, "Blue light on the board", 16, "start", "bold")
+        svg.text(715, y + 16, "already wired to GPIO 2: no wires needed", 14, "start")
+        svg.text(20, 618, "Project 1: Blink   ·   no wiring", 15, "start", "bold", "#555")
+        return svg.render()
     rail(svg, 40, 900)
     for draw in parts:
         draw()
     board(svg, used)
-    names = {2: "Project 2: Button light", 3: "Project 3: Hello KidzMash",
+    if BIG:  # Highlight box around the parts this project adds (style 4.12)
+        new = {2: [(96, 168, 210, 140), (696, 364, 128, 140)], 3: [(628, 48, 250, 120)],
+               4: [(126, 392, 210, 130)], 5: [(596, 204, 172, 134)]}[project]
+        for x, y, w, h in new:
+            svg.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="none" '
+                    f'stroke="#e8590c" stroke-width="4"/>')
+    names = {1: "Project 1: Blink", 2: "Project 2: Button light", 3: "Project 3: Hello KidzMash",
              4: "Project 4: Roll a D20", 5: "Project 5: Dice bag (finished)"}
     svg.text(20, 618, names[project] + "   ·   unplug USB before changing wires", 15, "start", "bold", "#555")
     return svg.render()
 
 
 if __name__ == "__main__":
+    import sys
+    if "--slides" in sys.argv:
+        BIG = True
+        OUT = Path(sys.argv[sys.argv.index("--slides") + 1])
     OUT.mkdir(parents=True, exist_ok=True)
-    for p in (2, 3, 4, 5):
+    for p in (1, 2, 3, 4, 5):
         (OUT / f"wiring-p{p}.svg").write_text(diagram(p))
         print("wrote", OUT / f"wiring-p{p}.svg")

@@ -175,7 +175,7 @@ void dragonBreathReveal(Adafruit_SSD1306 &d, const char* top, int topSize,
   // Final picture: dragon plus text, no fire.
   d.clearDisplay();
   drawRevealText(d, top, topSize, big, bigSize);
-  drawSprite(d, DRAGON_WINGS_DOWN, DRAGON_HOME_X, DRAGON_HOME_Y);
+  drawSprite(d, DRAGON_WINGS_UP, DRAGON_HOME_X, DRAGON_HOME_Y);
   d.display();
 }
 

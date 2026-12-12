@@ -34,11 +34,9 @@
 // A "constant" is a name for a number that never changes.
 // Giving pin 2 a name makes the code easier to read than a bare "2".
 const int LED_PIN = 2;      // the on-board blue LED is wired to GPIO 2
-
 // How long the light stays on (and off), in milliseconds.
 // LEVEL UP: change this number, upload again, and watch what happens.
 const int WAIT_TIME = 500;  // 500 ms = half a second
-
 // setup() runs ONE time, right after the board powers on or resets.
 void setup() {
   // Pins can be INPUTs (they listen) or OUTPUTs (they act).
@@ -50,7 +48,6 @@ void setup() {
 void loop() {
   digitalWrite(LED_PIN, HIGH);  // HIGH = 3.3 volts out = light ON
   delay(WAIT_TIME);             // wait (the chip does nothing else)
-
   digitalWrite(LED_PIN, LOW);   // LOW = 0 volts out = light OFF
   delay(WAIT_TIME);             // wait again, then loop() starts over
 }

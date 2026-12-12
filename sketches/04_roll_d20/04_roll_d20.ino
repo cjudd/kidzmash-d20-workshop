@@ -22,14 +22,15 @@
     The ESP32 has a hardware random number generator. It measures tiny,
     unpredictable electrical noise inside the chip. On the ESP32, random()
     uses that hardware generator... UNLESS you call randomSeed().
+    (See SEED_DEMO below.)
     The noise source is strongest when the radio (Wi-Fi) is on. We keep
     Wi-Fi off, so setup() switches on a second noise source with
     bootloader_random_enable(). Now every roll comes from real physics.
 
   SEED DEMO (we do this together as a room)
-    1. Remove the // in front of randomSeed(42) in setup(). Upload.
+    1. Change SEED_DEMO from false to true. Upload.
     2. Roll 5 times and write the numbers down. Compare with your neighbors!
-    3. Put the // back, upload, and roll again. What changed? Why?
+    3. Change it back to false, upload, and roll again. What changed? Why?
 
   ----------------------------------------------------------------
   LEVEL UP:   Show "CRITICAL!" on a 20 and "FUMBLE" on a 1, under the number.
@@ -60,6 +61,10 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 
 // ---- Our die ----
 const int SIDES = 20;
+
+// SEED DEMO: true = use the math formula, started from the number 42.
+// Every board then rolls the SAME "random" numbers. false = real noise.
+const bool SEED_DEMO = false;
 
 // Draw "D20" small in the corner and a number big in the middle.
 void showNumber(int number) {
@@ -117,8 +122,11 @@ void setup() {
   // Real randomness from physics (see the note at the top).
   bootloader_random_enable();
 
-  // SEED DEMO: remove the // below, upload, roll 5 times, compare.
-  // randomSeed(42);
+  // SEED DEMO: randomSeed() switches random() to a math formula that
+  // always gives the same list of numbers for the same starting "seed".
+  if (SEED_DEMO) {
+    randomSeed(42);
+  }
 
   pinMode(ROLL_BUTTON, INPUT_PULLUP);  // pressed reads LOW
   pinMode(WHITE_LED, OUTPUT);

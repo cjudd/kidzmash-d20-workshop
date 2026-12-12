@@ -48,5 +48,5 @@ When something fixes it, remember which step it was: that's how engineers learn!
 
 ## The numbers repeat every time I restart
 
-You left `randomSeed(42);` switched on. Put `//` back in front of it. (See
+You left the seed demo on. In Project 4, set `SEED_DEMO` back to `false` and upload again. (See
 [the seed experiment](projects.md#the-seed-experiment).)

@@ -10,6 +10,8 @@ you write the code that makes them work. The kit is yours to keep.
 Something goes in (a button), your code decides, and something comes out (a light
 or a screen). It isn't scary, and when it breaks, you can find out why.
 
+![The dice bag's power-on dragon flies in, breathes fire and reveals KidzMash D20](img/dragon-intro.gif)
+
 ## Start here
 
 1. [Set up your laptop](setup.md)

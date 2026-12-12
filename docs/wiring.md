@@ -19,6 +19,8 @@ Each project keeps the wires from the one before, so you only add a few each tim
 
 No wiring. The blue light is already on the board (GPIO 2).
 
+![The ESP32 board: the blue light is wired to GPIO 2](img/wiring-p1.svg)
+
 ## Project 2: Button light
 
 | Part | Leg | Goes to |
