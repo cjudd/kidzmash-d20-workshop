@@ -33,7 +33,7 @@ for c in "fghij":
 RAIL = {"L+": COLX["a"] - 2.4 * P, "L-": COLX["a"] - 1.4 * P,
         "R+": COLX["j"] + 1.4 * P, "R-": COLX["j"] + 2.4 * P}
 Y0 = 120                                 # y of row 1
-W = RAIL["R-"] + 300
+W = RAIL["R-"] + 300   # widened for --slides in main()
 H = Y0 + (ROWS + 3) * P + 40
 RAIL_GAPS = {r for r in range(2, ROWS) if (r - 2) % 6 == 5}
 
@@ -130,7 +130,7 @@ def board(svg, used):
             hot = (col, r) in used
             svg.add(f'<rect x="{COLX[col]-8}" y="{ry(r)-8}" width="16" height="16" rx="2" fill="{"#ffd166" if hot else "#c9a227"}"/>')
             svg.add(f'<circle cx="{COLX[col]}" cy="{ry(r)}" r="4" fill="#141414"/>')
-            svg.text(COLX[col] + dx, ry(r) + 5, n, 15 if hot else 12, anchor, "bold", "#ffd166" if hot else "#cfcfcf")
+            svg.text(COLX[col] + dx, ry(r) + 6, n, (19 if BIG else 15) if hot else 12, anchor, "bold", "#ffd166" if hot else "#cfcfcf")
 
 
 def plug(svg, x, y):
@@ -201,7 +201,7 @@ def oled(svg):
 
 
 def callout(svg, x, y, lines, anchor="start"):
-    size = 22 if BIG else 15
+    size = 30 if BIG else 15
     for i, (t, col) in enumerate(lines):
         svg.text(x, y + i * (size + 4), t, size, anchor, "bold", col)
 
@@ -253,7 +253,7 @@ def diagram(project):
                   (h("e", 3), rail("R+", 5), COL["3v3"], -30),
                   (h("e", 4), h("j", d1), COL["scl"], -60),
                   (h("e", 5), h("j", d2), COL["sda"], -80)]
-        labels.append(((OX, ry(6) + 22), [("Screen", "#111"), ("SCK → D1 · SDA → D2", PIN_TXT), ("VCC → + rail (3V3)", PIN_TXT)], None))
+        labels.append(((OX, ry(6) + 22), [("Screen", "#111"), ("SCK → D1", PIN_TXT), ("SDA → D2", PIN_TXT), ("VCC → + rail", PIN_TXT)], None))
         if project == 3:
             boxes.append((OX - 10, ry(2) - 32, COLX["e"] - OX + 40, 3 * P + 64))
 
@@ -293,14 +293,28 @@ def finish(svg, project, boxes, left):
              4: "Project 4: Roll a D20", 5: "Project 5: Dice bag (finished)"}
     tail = "" if project == 1 else " · unplug USB first"
     svg.text(left + 10, H - 14, names[project] + tail, 20 if BIG else 15, "start", "bold", "#555")
-    return svg.render((left, 40, W - left, H - 40))
+    VB[project] = (left, 40, W - left, H - 40)
+    return svg.render(VB[project])
+
+
+VB = {}
+
+
+def pin_map(project):
+    """Where each right-header pin sits in the drawing, for slide arrows."""
+    pins = {n: [COLX["i"], ry(pin_row(n))] for n in dict.fromkeys(RIGHT_PINS) if n not in ("GND", "3V3")}
+    return {"viewBox": VB[project], "pins": pins}
 
 
 if __name__ == "__main__":
     if "--slides" in sys.argv:
         BIG = True
+        W = RAIL["R-"] + 380
         OUT = Path(sys.argv[sys.argv.index("--slides") + 1])
     OUT.mkdir(parents=True, exist_ok=True)
     for p in (1, 2, 3, 4, 5):
         (OUT / f"wiring-p{p}.svg").write_text(diagram(p))
         print("wrote", OUT / f"wiring-p{p}.svg")
+        if BIG:
+            import json
+            (OUT / f"wiring-p{p}.json").write_text(json.dumps(pin_map(p), indent=1))

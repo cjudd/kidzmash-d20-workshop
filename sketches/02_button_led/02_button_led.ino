@@ -44,10 +44,8 @@ const int WHITE_LED   = D7;  // white LED: D7 -> long leg, short leg -> GND
 void setup() {
   // INPUT_PULLUP = listen on this pin, with the hidden pull-up resistor ON.
   pinMode(ROLL_BUTTON, INPUT_PULLUP);
-
   // The LED pin pushes power out, so it is an OUTPUT.
   pinMode(WHITE_LED, OUTPUT);
-
   // Open a "chat line" back to the laptop so we can print messages.
   // The Serial Monitor must be set to the same speed: 115200.
   Serial.begin(115200);
@@ -57,7 +55,6 @@ void setup() {
 void loop() {
   // INPUT: read the button. The answer is HIGH or LOW.
   int buttonState = digitalRead(ROLL_BUTTON);
-
   // DECIDE + OUTPUT: pressed reads LOW (see the note at the top).
   if (buttonState == LOW) {
     digitalWrite(WHITE_LED, HIGH);  // pressed -> light ON
