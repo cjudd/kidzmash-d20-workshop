@@ -19,13 +19,13 @@
       OLED         SDA -> 21, SCL -> 22, VCC -> 3V3, GND -> GND
 
   WHERE DO THE RANDOM NUMBERS COME FROM?
-    The ESP32 has a hardware random number generator. It measures tiny,
-    unpredictable electrical noise inside the chip. On the ESP32, random()
-    uses that hardware generator... UNLESS you call randomSeed().
-    (See SEED_DEMO below.)
-    The noise source is strongest when the radio (Wi-Fi) is on. We keep
-    Wi-Fi off, so setup() switches on a second noise source with
-    bootloader_random_enable(). Now every roll comes from real physics.
+    The ESP32 has a built-in random number maker. It is part of the chip,
+    and nobody (not even the chip) can predict what it picks next.
+    On the ESP32, random() asks that built-in maker for a number...
+    UNLESS you call randomSeed(). (See SEED_DEMO below.)
+    The random maker works best when Wi-Fi is on. We keep Wi-Fi off,
+    so setup() turns on the chip's backup random maker with
+    bootloader_random_enable(). Now every roll is a real surprise.
 
   SEED DEMO (we do this together as a room)
     1. Change SEED_DEMO from false to true. Upload.
@@ -44,7 +44,7 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-#include "bootloader_random.h"  // switches on the chip's extra noise source
+#include "bootloader_random.h"  // turns on the chip's backup random maker
 
 // ---- Pins (same as the wiring list above) ----
 const int ROLL_BUTTON = 4;
@@ -63,7 +63,7 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 const int SIDES = 20;
 
 // SEED DEMO: true = use the math formula, started from the number 42.
-// Every board then rolls the SAME "random" numbers. false = real noise.
+// Every board then rolls the SAME "random" numbers. false = the chip picks.
 const bool SEED_DEMO = false;
 
 // Draw "D20" small in the corner and a number big in the middle.
@@ -119,7 +119,7 @@ void waitForRelease(int pin) {
 void setup() {
   Serial.begin(115200);
 
-  // Real randomness from physics (see the note at the top).
+  // Let the chip pick real random numbers (see the note at the top).
   bootloader_random_enable();
 
   // SEED DEMO: randomSeed() switches random() to a math formula that

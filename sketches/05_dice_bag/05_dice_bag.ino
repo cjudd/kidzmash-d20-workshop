@@ -42,7 +42,7 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-#include "bootloader_random.h"  // switches on the chip's extra noise source
+#include "bootloader_random.h"  // turns on the chip's backup random maker
 
 // ---- Pins ----
 const int ROLL_BUTTON     = 4;
@@ -148,7 +148,7 @@ void waitForRelease(int pin) {
 void setup() {
   Serial.begin(115200);
 
-  // Real randomness from the chip's electrical noise (Wi-Fi stays off).
+  // Let the chip pick real random numbers, even with Wi-Fi off.
   bootloader_random_enable();
 
   pinMode(ROLL_BUTTON, INPUT_PULLUP);      // pressed reads LOW
