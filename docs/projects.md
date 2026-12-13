@@ -19,8 +19,8 @@ roll five times, and write the numbers down. Compare with a friend who did the s
 - **What happened?** Every board rolled the same numbers in the same order.
 - **Why?** `randomSeed(42)` switches to a math formula. Same starting number (the seed),
   same formula, same answers. It only *looks* random.
-- **Change it back to `false`.** Now the ESP32 measures tiny electrical noise inside the chip.
-  Nobody can predict that, not even the chip.
+- **Change it back to `false`.** Now the ESP8266's built-in random number maker picks each roll.
+  Nobody can predict it, not even the chip.
 
 ## Take-home quests
 

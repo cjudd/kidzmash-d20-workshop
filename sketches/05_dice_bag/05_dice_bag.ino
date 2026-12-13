@@ -17,14 +17,14 @@
     dragon.h         <- the dragon pictures and animation (open its tab!)
 
   WIRING  (UNPLUG the USB cable first!)  Keep Projects 2, 3 and 4 wired.
-    ADD the DIE-TYPE button: one leg -> GPIO 18, the other leg -> GND
+    ADD the DIE-TYPE button: one leg -> D6, the other leg -> GND
 
     Full list for the finished dice bag:
-      ROLL button      GPIO 4  -> button -> GND
-      DIE-TYPE button  GPIO 18 -> button -> GND
-      White LED        GPIO 25 -> long leg, short leg -> GND
-      Blue LED         GPIO 26 -> long leg, short leg -> GND
-      OLED             SDA -> 21, SCL -> 22, VCC -> 3V3, GND -> GND
+      ROLL button      D5  -> button -> GND
+      DIE-TYPE button  D6 -> button -> GND
+      White LED        D7 -> long leg, short leg -> GND
+      Blue LED         D0 -> long leg, short leg -> GND
+      OLED             SDA -> D2, SCL -> D1, VCC -> 3V3, GND -> GND
 
   ----------------------------------------------------------------
   LEVEL UP:   Make the dragon breathe fire to reveal EVERY roll.
@@ -42,15 +42,14 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-#include "bootloader_random.h"  // switches on the chip's extra noise source
 
 // ---- Pins ----
-const int ROLL_BUTTON     = 4;
-const int DIE_TYPE_BUTTON = 18;
-const int WHITE_LED       = 25;  // highest number: critical!
-const int BLUE_LED        = 26;  // a 1: fumble!
-const int SDA_PIN         = 21;
-const int SCL_PIN         = 22;
+const int ROLL_BUTTON     = D5;
+const int DIE_TYPE_BUTTON = D6;
+const int WHITE_LED       = D7;  // highest number: critical!
+const int BLUE_LED        = D0;  // a 1: fumble!
+const int SDA_PIN         = D2;
+const int SCL_PIN         = D1;
 
 // ---- Screen ----
 const int SCREEN_WIDTH   = 128;
@@ -147,9 +146,6 @@ void waitForRelease(int pin) {
 
 void setup() {
   Serial.begin(115200);
-
-  // Real randomness from the chip's electrical noise (Wi-Fi stays off).
-  bootloader_random_enable();
 
   pinMode(ROLL_BUTTON, INPUT_PULLUP);      // pressed reads LOW
   pinMode(DIE_TYPE_BUTTON, INPUT_PULLUP);  // pressed reads LOW

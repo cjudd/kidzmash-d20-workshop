@@ -5,7 +5,7 @@
   ================================================================
 
   WHAT IT DOES
-    Makes the little blue light on your ESP32 board flash on and off.
+    Makes the little blue light on your ESP8266 board flash on and off.
 
   WHY IT MATTERS
     This is the "Hello, world!" of hardware. If this works, you know:
@@ -14,10 +14,11 @@
       - and YOUR code is running on a real computer chip.
 
   WIRING
-    None! The light is already on the board, connected to pin GPIO 2.
+    None! The light is already on the board, connected to pin D4.
+    Surprise: this light is wired "backwards". LOW turns it ON.
 
   TRY IT
-    1. Pick the board: Tools > Board > esp32 > NodeMCU-32S
+    1. Pick the board: Tools > Board > esp8266 > NodeMCU 1.0 (ESP-12E Module)
     2. Pick the port:  Tools > Port > (the one that appears when you plug in)
     3. Click Upload (the right-arrow button). Watch the blue light!
 
@@ -32,22 +33,22 @@
 */
 
 // A "constant" is a name for a number that never changes.
-// Giving pin 2 a name makes the code easier to read than a bare "2".
-const int LED_PIN = 2;      // the on-board blue LED is wired to GPIO 2
+// D4 is the label printed next to the pin on the board.
+const int LED_PIN = D4;     // the on-board blue LED is wired to D4
 // How long the light stays on (and off), in milliseconds.
 // LEVEL UP: change this number, upload again, and watch what happens.
 const int WAIT_TIME = 500;  // 500 ms = half a second
 // setup() runs ONE time, right after the board powers on or resets.
 void setup() {
   // Pins can be INPUTs (they listen) or OUTPUTs (they act).
-  // We want pin 2 to push power out to the LED, so it is an OUTPUT.
+  // We want pin D4 to control the LED, so it is an OUTPUT.
   pinMode(LED_PIN, OUTPUT);
 }
 
 // loop() runs over and over, forever, as fast as the chip can go.
 void loop() {
-  digitalWrite(LED_PIN, HIGH);  // HIGH = 3.3 volts out = light ON
+  digitalWrite(LED_PIN, LOW);   // this light is backwards: LOW = ON
   delay(WAIT_TIME);             // wait (the chip does nothing else)
-  digitalWrite(LED_PIN, LOW);   // LOW = 0 volts out = light OFF
+  digitalWrite(LED_PIN, HIGH);  // HIGH = OFF for this light
   delay(WAIT_TIME);             // wait again, then loop() starts over
 }

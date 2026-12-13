@@ -3,7 +3,7 @@
 **KidzMash 2027 · Friday, Jan 15 2027 · Christopher Judd**
 
 Today you build an electronic dice bag that rolls a D2, D4, D6, D8, D10, D12 or D20.
-You wire up a tiny computer (an ESP32), a screen, two buttons and two lights, and
+You wire up a tiny computer (an ESP8266), a screen, two buttons and two lights, and
 you write the code that makes them work. The kit is yours to keep.
 
 **The big idea:** you can build gadgets that sense and control the real world.

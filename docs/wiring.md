@@ -7,42 +7,47 @@ Each project keeps the wires from the one before, so you only add a few each tim
 
 ## Breadboard basics
 
-- Push the ESP32 into the middle of the breadboard so its two rows of pins sit on
-  opposite sides of the center gap.
-- The long line marked **blue (-)** along the edge is the **GND rail**. Every part's
-  ground wire goes there, and one wire connects the rail to a **GND** pin on the board.
-- Holes in the same short row of 5 are connected. Holes across the center gap are not.
-- Read the pin names printed on **your** board. The diagram shows the board with the
-  antenna at the top and the USB plug at the bottom.
+- Stand the breadboard up tall, like the pictures: rows **1 to 30** go top to bottom,
+  columns **a to e** and **f to j** sit on each side of the middle gap.
+- Push the ESP8266 into **rows 16 to 30**, antenna up and USB plug hanging off the
+  bottom. Its left pins go in column **b** and its right pins in column **i**, so
+  column **j** stays free next to every right-hand pin. Every wire to the board
+  plugs into column **j**, beside the pin's printed label (D5, D7…).
+- The two long lines on the right are the power rails: **red (+)** carries 3V3 and
+  **blue (-)** is the **GND rail**. Every part's ground wire goes to the blue rail.
+- In each row, the 5 holes **a to e** are joined, and the 5 holes **f to j** are joined.
+  Holes across the middle gap are not.
+- Each button sits across the middle gap. Each LED's long leg (+) goes in the row
+  that's wired to the board pin.
 
 ## Project 1: Blink
 
-No wiring. The blue light is already on the board (GPIO 2).
+No wiring. The blue light is already on the board (pin D4).
 
-![The ESP32 board: the blue light is wired to GPIO 2](img/wiring-p1.svg)
+![The ESP8266 board: the blue light is wired to D4](img/wiring-p1.svg)
 
 ## Project 2: Button light
 
 | Part | Leg | Goes to |
 |------|-----|---------|
-| GND rail | | board **GND** |
-| ROLL button | one leg | **GPIO 4** |
+| GND rail (blue -) | | board **GND** (row 29) |
+| ROLL button | one leg | **D5** |
 | ROLL button | other leg | GND rail |
-| White LED | long leg (+) | **GPIO 25** |
+| White LED | long leg (+) | **D7** |
 | White LED | short leg (-) | GND rail |
 
 ![Project 2 wiring](img/wiring-p2.svg)
 
 ## Project 3: Hello KidzMash
 
-Keep Project 2. Add the screen:
+Keep Project 2. First add one wire from the board's **3V3** pin (row 30, column j) to the **red (+)** rail. Then add the screen, pins in column c, rows 2 to 5:
 
 | OLED pin | Goes to |
 |----------|---------|
 | GND | GND rail |
-| VCC | **3V3** (not 5V!) |
-| SCL | **GPIO 22** |
-| SDA | **GPIO 21** |
+| VCC | red (+) rail, wired to the board's **3V3** (row 30). Not 5V! |
+| SCL (printed **SCK** on some screens) | **D1** |
+| SDA | **D2** |
 
 ![Project 3 wiring](img/wiring-p3.svg)
 
@@ -52,7 +57,7 @@ Keep Projects 2 and 3. Add the blue LED:
 
 | Part | Leg | Goes to |
 |------|-----|---------|
-| Blue LED | long leg (+) | **GPIO 26** |
+| Blue LED | long leg (+) | **D0** |
 | Blue LED | short leg (-) | GND rail |
 
 ![Project 4 wiring](img/wiring-p4.svg)
@@ -63,7 +68,7 @@ Keep everything. Add the second button:
 
 | Part | Leg | Goes to |
 |------|-----|---------|
-| DIE-TYPE button | one leg | **GPIO 18** |
+| DIE-TYPE button | one leg | **D6** |
 | DIE-TYPE button | other leg | GND rail |
 
 ![Project 5 wiring](img/wiring-p5.svg)
@@ -72,14 +77,15 @@ Keep everything. Add the second button:
 
 | From | To | What it does |
 |------|----|--------------|
-| board GND | GND rail | shared ground |
-| GPIO 4 | ROLL button → GND rail | rolls the die |
-| GPIO 18 | DIE-TYPE button → GND rail | picks the die |
-| GPIO 25 | white LED long leg; short leg → GND rail | lights on the highest number |
-| GPIO 26 | blue LED long leg; short leg → GND rail | lights on a 1 |
-| 3V3 | OLED VCC | powers the screen |
-| GPIO 21 | OLED SDA | screen data |
-| GPIO 22 | OLED SCL | screen clock |
+| board GND (row 29) | blue (-) rail | shared ground |
+| board 3V3 (row 30) | red (+) rail | screen power |
+| D5 | ROLL button → GND rail | rolls the die |
+| D6 | DIE-TYPE button → GND rail | picks the die |
+| D7 | white LED long leg; short leg → GND rail | lights on the highest number |
+| D0 | blue LED long leg; short leg → GND rail | lights on a 1 |
+| red (+) rail | OLED VCC | powers the screen |
+| D2 | OLED SDA | screen data |
+| D1 | OLED SCL | screen clock |
 | GND rail | OLED GND | screen ground |
 
 ## Why no resistors on the LEDs?
@@ -92,6 +98,7 @@ always use a resistor.
 
 ## Why these pins?
 
-- Buttons stay off GPIO 0, 2, 5 and 12: the board checks those pins when it starts up.
-- GPIO 34 to 39 can't use the built-in pull-up resistor that the buttons need.
-- GPIO 21 and 22 are the ESP32's usual I2C pins, so screen examples you find online just work.
+- The code uses the **D labels printed on the board** (`D5`, `D7`…), so you can match code to pins by eye.
+- D3, D4 and D8 are checked by the board when it starts up, so no buttons or LEDs go there.
+- D0 can't use the built-in pull-up resistor a button needs, so it drives the blue LED instead.
+- D1 and D2 are the ESP8266's usual I2C pins, so screen examples you find online just work.

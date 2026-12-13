@@ -2,7 +2,7 @@
 
 ## Your kit (check it at the start)
 
-- [ ] NodeMCU-32S ESP32 board
+- [ ] ESP8266 NodeMCU board (30 pins)
 - [ ] 0.91" OLED screen (4 pins: GND, VCC, SCL, SDA)
 - [ ] 2 push buttons
 - [ ] 1 white LED and 1 blue LED
@@ -31,7 +31,7 @@ Missing something? Raise your hand before you start.
 - [ ] 20 kits, each checked against the list above
 - [ ] Spares: 2 boards, 2 screens, 6 buttons, 4 white and 4 blue LEDs, a bag of jumpers, 2 cables
 - [ ] 4 to 5 USB-C to USB-A adapters
-- [ ] 2 loaner laptops with the Arduino IDE, esp32 3.x and both libraries already installed
+- [ ] 2 loaner laptops with the Arduino IDE, the esp8266 board package and both libraries already installed
 - [ ] A USB stick with the Arduino IDE installers (Windows, macOS) and the handout repo ZIP,
       in case the Wi-Fi struggles
 - [ ] Power strips and extension cords for 20 laptops
@@ -47,17 +47,16 @@ Missing something? Raise your hand before you start.
 
 ## Pin map (finished build)
 
-| GPIO | Part | Mode |
-|------|------|------|
-| 2 | On-board blue LED (Project 1) | OUTPUT |
-| 4 | ROLL button → GND | INPUT_PULLUP (pressed = LOW) |
-| 18 | DIE-TYPE button → GND | INPUT_PULLUP (pressed = LOW) |
-| 19 | Spare for an optional third button | INPUT_PULLUP |
-| 21 | OLED SDA | I2C |
-| 22 | OLED SCL | I2C |
-| 25 | White LED (highest roll) | OUTPUT |
-| 26 | Blue LED (a 1) | OUTPUT |
-| 3V3 | OLED VCC | power |
-| GND | GND rail | ground |
+| Board label | GPIO | Part | Mode |
+|------|------|------|------|
+| D4 | 2 | On-board blue LED (Project 1; LOW = on) | OUTPUT |
+| D5 | 14 | ROLL button → GND | INPUT_PULLUP (pressed = LOW) |
+| D6 | 12 | DIE-TYPE button → GND | INPUT_PULLUP (pressed = LOW) |
+| D2 | 4 | OLED SDA | I2C |
+| D1 | 5 | OLED SCL | I2C |
+| D7 | 13 | White LED (highest roll) | OUTPUT |
+| D0 | 16 | Blue LED (a 1) | OUTPUT |
+| 3V3 | | OLED VCC | power |
+| GND | | GND rail | ground |
 
 Serial Monitor speed: **115200** baud. Screen address: **0x3C**.

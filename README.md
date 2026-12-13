@@ -2,7 +2,7 @@
 
 KidzMash 2027 workshop · Friday, Jan 15 2027 · Christopher Judd
 
-Build an electronic dice bag (D2 to D20) with an ESP32, a tiny OLED screen, two
+Build an electronic dice bag (D2 to D20) with an ESP8266, a tiny OLED screen, two
 buttons and two LEDs. You take the kit home, so keep building!
 
 **Workshop web page:** the same guides as nicely formatted pages live in [`docs/`](docs/index.md).
@@ -30,7 +30,7 @@ Stuck on a project? Open the next project's sketch and keep going: each one work
 
 ## What's in the kit
 
-NodeMCU-32S ESP32 board · 0.91" OLED screen (SSD1306, 128×32) · 2 push buttons ·
+ESP8266 NodeMCU board (30 pins) · 0.91" OLED screen (SSD1306, 128×32) · 2 push buttons ·
 white LED · blue LED · half-size breadboard · jumper wires · micro-USB cable.
 
 ## Folder map
@@ -54,6 +54,6 @@ pio device monitor                   # Serial Monitor at 115200 baud
 pio run                              # build all five
 ```
 
-`platformio.ini` uses the community [pioarduino](https://github.com/pioarduino/platform-espressif32)
-platform so PlatformIO runs ESP32 Arduino core 3.x, the same core as the Arduino IDE.
-The sketches also build on the official `platform = espressif32` (core 2.x).
+`platformio.ini` uses the official `espressif8266` platform with `board = nodemcuv2`, the same
+board as **NodeMCU 1.0 (ESP-12E Module)** in the Arduino IDE.
+

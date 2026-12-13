@@ -10,22 +10,19 @@
       Roll a 1  (a "natural 1", fumble!)         -> the BLUE LED lights.
 
   WIRING  (UNPLUG the USB cable first!)  Keep Projects 2 and 3 wired.
-    ADD the blue LED:  long leg (+) -> GPIO 26,  short leg (-) -> GND (blue rail)
+    ADD the blue LED:  long leg (+) -> D0,  short leg (-) -> GND (blue rail)
 
     Full list for this project:
-      ROLL button  GPIO 4  -> button -> GND
-      White LED    GPIO 25 -> long leg, short leg -> GND
-      Blue LED     GPIO 26 -> long leg, short leg -> GND
-      OLED         SDA -> 21, SCL -> 22, VCC -> 3V3, GND -> GND
+      ROLL button  D5  -> button -> GND
+      White LED    D7 -> long leg, short leg -> GND
+      Blue LED     D0 -> long leg, short leg -> GND
+      OLED         SDA -> D2, SCL -> D1, VCC -> 3V3, GND -> GND
 
   WHERE DO THE RANDOM NUMBERS COME FROM?
-    The ESP32 has a hardware random number generator. It measures tiny,
-    unpredictable electrical noise inside the chip. On the ESP32, random()
-    uses that hardware generator... UNLESS you call randomSeed().
-    (See SEED_DEMO below.)
-    The noise source is strongest when the radio (Wi-Fi) is on. We keep
-    Wi-Fi off, so setup() switches on a second noise source with
-    bootloader_random_enable(). Now every roll comes from real physics.
+    The ESP8266 has a built-in random number maker. It is part of the chip,
+    and nobody (not even the chip) can predict what it picks next.
+    On the ESP8266, random() asks that built-in maker for a number...
+    UNLESS you call randomSeed(). (See SEED_DEMO below.)
 
   SEED DEMO (we do this together as a room)
     1. Change SEED_DEMO from false to true. Upload.
@@ -44,14 +41,13 @@
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
-#include "bootloader_random.h"  // switches on the chip's extra noise source
 
 // ---- Pins (same as the wiring list above) ----
-const int ROLL_BUTTON = 4;
-const int WHITE_LED   = 25;  // natural 20: critical hit
-const int BLUE_LED    = 26;  // natural 1: fumble
-const int SDA_PIN     = 21;
-const int SCL_PIN     = 22;
+const int ROLL_BUTTON = D5;
+const int WHITE_LED   = D7;  // natural 20: critical hit
+const int BLUE_LED    = D0;  // natural 1: fumble
+const int SDA_PIN     = D2;
+const int SCL_PIN     = D1;
 
 // ---- Screen ----
 const int SCREEN_WIDTH   = 128;
@@ -63,7 +59,7 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 const int SIDES = 20;
 
 // SEED DEMO: true = use the math formula, started from the number 42.
-// Every board then rolls the SAME "random" numbers. false = real noise.
+// Every board then rolls the SAME "random" numbers. false = the chip picks.
 const bool SEED_DEMO = false;
 
 // Draw "D20" small in the corner and a number big in the middle.
@@ -118,9 +114,6 @@ void waitForRelease(int pin) {
 
 void setup() {
   Serial.begin(115200);
-
-  // Real randomness from physics (see the note at the top).
-  bootloader_random_enable();
 
   // SEED DEMO: randomSeed() switches random() to a math formula that
   // always gives the same list of numbers for the same starting "seed".

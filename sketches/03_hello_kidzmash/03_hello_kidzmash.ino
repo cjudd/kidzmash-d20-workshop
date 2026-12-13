@@ -18,8 +18,8 @@
   WIRING  (UNPLUG the USB cable first!)  Keep Project 2's wires in place.
     OLED GND -> GND (blue rail)
     OLED VCC -> 3V3        (3.3 volts, NOT 5V)
-    OLED SCL -> GPIO 22
-    OLED SDA -> GPIO 21
+    OLED SCL -> D1
+    OLED SDA -> D2
 
   LIBRARIES (install once: Tools > Manage Libraries...)
     "Adafruit SSD1306"  (say yes when it asks to install Adafruit GFX too)
@@ -47,9 +47,9 @@ const int SCREEN_WIDTH   = 128;
 const int SCREEN_HEIGHT  = 32;
 const int SCREEN_ADDRESS = 0x3C;  // the screen's I2C "house number"
 
-// I2C pins on the ESP32
-const int SDA_PIN = 21;
-const int SCL_PIN = 22;
+// I2C pins on the ESP8266 (the labels printed on the board)
+const int SDA_PIN = D2;
+const int SCL_PIN = D1;
 
 // Make a screen object called "display". -1 means "no reset wire".
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
@@ -70,7 +70,7 @@ void scanI2C() {
   }
 
   if (found == 0) {
-    Serial.println("  Nothing found. Check SDA->21, SCL->22, VCC->3V3, GND.");
+    Serial.println("  Nothing found. Check SDA->D2, SCL->D1, VCC->3V3, GND.");
   }
 }
 
