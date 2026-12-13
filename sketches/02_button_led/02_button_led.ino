@@ -12,8 +12,8 @@
       INPUT  (a sensor or button)  ->  your code DECIDES  ->  OUTPUT (light, screen, motor)
 
   WIRING  (UNPLUG the USB cable before you change any wires!)
-    ROLL button:  one leg -> GPIO 4,  the other leg -> GND (blue rail)
-    White LED:    long leg (+) -> GPIO 25,  short leg (-) -> GND (blue rail)
+    ROLL button:  one leg -> D5,  the other leg -> GND (blue rail)
+    White LED:    long leg (+) -> D7,  short leg (-) -> GND (blue rail)
 
     No resistor on the LED? That is OK here ONLY because this board uses
     3.3 volts and white/blue LEDs need about 3 volts, so very little extra
@@ -38,8 +38,8 @@
   ----------------------------------------------------------------
 */
 
-const int ROLL_BUTTON = 4;   // ROLL button: GPIO 4 -> button -> GND
-const int WHITE_LED   = 25;  // white LED: GPIO 25 -> long leg, short leg -> GND
+const int ROLL_BUTTON = D5;  // ROLL button: D5 -> button -> GND
+const int WHITE_LED   = D7;  // white LED: D7 -> long leg, short leg -> GND
 
 void setup() {
   // INPUT_PULLUP = listen on this pin, with the hidden pull-up resistor ON.
