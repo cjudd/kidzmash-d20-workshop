@@ -28,8 +28,9 @@ When something fixes it, remember which step it was: that's how engineers learn!
 
 ## The button does nothing
 
-- A button has 4 legs, joined in pairs inside. Use two legs that are **diagonally opposite**: that pair always works.
-- One leg to the board pin (ROLL = **D5**, DIE-TYPE = **D6**), the other leg to the GND rail.
+- The button sits on one side of the breadboard with its 4 legs in two rows, one empty row between.
+- One of those rows goes to the board pin (ROLL = **D5**, DIE-TYPE = **D6**), the other row to the GND rail.
+- **Light always on, or the button does nothing?** Its legs are joined in pairs inside. Pull it out, turn it a quarter turn and push it back in.
 
 ## The screen is blank
 

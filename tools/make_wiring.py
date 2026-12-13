@@ -12,7 +12,7 @@ bottom, columns a-e | f-j, power rails on both sides):
   - The right-hand rails carry 3V3 (+, from the board's 3V3 pin, row 30) and
     GND (-, from the board's GND pin, row 29).
   - Parts sit in rows 1-14: OLED pins in column c (rows 2-5), LEDs in column h,
-    buttons straddling the centre channel.
+    small 4-leg buttons on the f-j side, legs in two rows like the LEDs.
 Each project keeps the parts from the one before.
 """
 import sys
@@ -178,14 +178,18 @@ def led(svg, r_long, r_short, fill):
 
 
 def button(svg, r1, r2, cap):
-    """Tactile button straddling the centre channel: legs in e/f of rows r1 and r2."""
-    x1, x2, y1, y2 = COLX["e"], COLX["f"], ry(r1), ry(r2)
-    svg.add(f'<rect x="{x1-9}" y="{y1-9}" width="{x2-x1+18}" height="{y2-y1+18}" rx="5" fill="#2f2f2f" stroke="#111" stroke-width="2"/>')
-    svg.add(f'<circle cx="{(x1+x2)/2}" cy="{(y1+y2)/2}" r="{(y2-y1)/2.4}" fill="{cap}" stroke="#111" stroke-width="2"/>')
-    for xx in (x1, x2):
+    """Small 4-leg button (6 mm) on the f-j side, like Chris's build: legs in columns g and i
+    of rows r1 and r2 (one empty row between). Inside, the legs are joined across a row, so
+    pressing joins row r1 to row r2. If it is turned the wrong way the rows are always joined."""
+    xg, xi, y1, y2 = COLX["g"], COLX["i"], ry(r1), ry(r2)
+    pad = 0.35 * P
+    svg.add(f'<rect x="{xg-pad}" y="{y1-pad}" width="{xi-xg+2*pad}" height="{y2-y1+2*pad}" rx="5" fill="#2f2f2f" stroke="#111" stroke-width="2"/>')
+    for xx in (xg, xi):
         for yy in (y1, y2):
-            svg.add(f'<circle cx="{xx}" cy="{yy}" r="5" fill="#9aa0a6"/>')
-    return (x1 + x2) / 2, (y1 + y2) / 2
+            svg.add(f'<rect x="{xx-5}" y="{yy-5}" width="10" height="10" rx="2" fill="#9aa0a6"/>')
+    cx, cy = (xg + xi) / 2, (y1 + y2) / 2
+    svg.add(f'<circle cx="{cx}" cy="{cy}" r="{(y2-y1)/2.6}" fill="{cap}" stroke="#111" stroke-width="2"/>')
+    return cx, cy
 
 
 OLED_X1 = None

@@ -99,16 +99,16 @@
   <h2>Wiring (each project keeps the wires from the one before)</h2>
   <table>
     <tr><th>Project</th><th>Part</th><th>Connect</th><th>To</th><th>✓</th></tr>
-    <tr><td>1 Blink</td><td colspan="3">No wires. The light is on the board.</td><td></td></tr>
+    <tr><td>1 Blink</td><td colspan="3">No wires. The tiny blue light on the silver chip blinks.</td><td></td></tr>
     <tr><td rowspan="3">2 Button light</td><td>Ground</td><td>board GND pin</td><td>blue (-) rail</td><td></td></tr>
-    <tr><td>ROLL button</td><td>one leg / diagonal leg</td><td>pin D5 / blue rail</td><td></td></tr>
+    <tr><td>ROLL button</td><td>top row / bottom row</td><td>pin D5 / blue rail</td><td></td></tr>
     <tr><td>White LED</td><td>long leg / short leg</td><td>pin D7 / blue rail</td><td></td></tr>
     <tr><td rowspan="4">3 Hello KidzMash</td><td>Screen GND</td><td>GND</td><td>blue rail</td><td></td></tr>
     <tr><td>Screen VCC</td><td>VCC</td><td>red + rail (board 3V3 to the rail first; <strong>not</strong> 5V)</td><td></td></tr>
     <tr><td>Screen SCL</td><td>SCL</td><td>pin D1</td><td></td></tr>
     <tr><td>Screen SDA</td><td>SDA</td><td>pin D2</td><td></td></tr>
     <tr><td>4 Roll a D20</td><td>Blue LED</td><td>long leg / short leg</td><td>pin D0 / blue rail</td><td></td></tr>
-    <tr><td>5 Dice bag</td><td>DIE-TYPE button</td><td>one leg / diagonal leg</td><td>pin D6 / blue rail</td><td></td></tr>
+    <tr><td>5 Dice bag</td><td>DIE-TYPE button</td><td>top row / bottom row</td><td>pin D6 / blue rail</td><td></td></tr>
   </table>
 
   <div class="grid">
@@ -130,7 +130,7 @@
       <ul>
         <li><strong>No port:</strong> another cable or USB port; Windows driver; Mac USB-C adapter.</li>
         <li><strong>LED dark:</strong> flip it. Long leg goes to the pin.</li>
-        <li><strong>Button does nothing:</strong> use two diagonally opposite legs.</li>
+        <li><strong>Button does nothing, or light always on:</strong> turn the button a quarter turn.</li>
         <li><strong>Screen blank:</strong> SDA and SCL swapped? VCC on 3V3? Open <strong>Tools &gt; Serial Monitor</strong>, set 115200, press RST: it should say <span class="k">0x3C</span>.</li>
         <li><strong>"Compilation error":</strong> read the first red line; it often names a library to install.</li>
         <li><strong>Same numbers every restart:</strong> set <span class="k">SEED_DEMO</span> back to <span class="k">false</span></li>
