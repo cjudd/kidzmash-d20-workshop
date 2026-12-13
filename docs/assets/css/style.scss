@@ -1,0 +1,32 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+// CodeMash / KidzMash colours, sampled from the CodeMash logo.
+// White on CodeMash orange is only 2.6:1, so the header text is near-black (7:1).
+$cm-orange: #F58021;
+$cm-lime: #8CC63F;
+$cm-ink: #141414;
+$cm-link: #B84A00;
+
+.page-header {
+  color: $cm-ink;
+  background-color: $cm-orange;
+  background-image: linear-gradient(120deg, $cm-orange, #F26522);
+  border-bottom: 6px solid $cm-lime;
+}
+.project-name, .project-tagline { color: $cm-ink; opacity: 1; }
+.btn {
+  color: $cm-ink;
+  background-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(20, 20, 20, 0.35);
+  &:hover { color: $cm-ink; background-color: rgba(255, 255, 255, 0.55); }
+}
+.main-content {
+  a { color: $cm-link; }
+  h1, h2, h3, h4, h5, h6 { color: $cm-ink; }
+  blockquote { border-left-color: $cm-lime; }
+}
+.site-footer { border-top-color: $cm-lime; }
+.site-footer-owner, .site-footer-credits { color: #595959; }
