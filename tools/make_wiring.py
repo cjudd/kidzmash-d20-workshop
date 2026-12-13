@@ -133,6 +133,12 @@ def board(svg, used):
             svg.text(COLX[col] + dx, ry(r) + 6, n, (19 if BIG else 15) if hot else 12, anchor, "bold", "#ffd166" if hot else "#cfcfcf")
 
 
+def builtin_led():
+    """The ESP-12E's own blue LED: top-right corner of the module, above the metal can (GPIO2 = D4 inside)."""
+    mx2, my1 = COLX["f"] + 0.9 * P, ry(BOARD_ROW) - 0.4 * P
+    return mx2 - 16, my1 + 5
+
+
 def plug(svg, x, y):
     svg.add(f'<rect x="{x-6}" y="{y-6}" width="12" height="12" rx="2" fill="#555"/>')
 
@@ -218,12 +224,15 @@ def diagram(project):
     OX = COLX["c"] - 15.5 * P                              # left edge of the OLED module
 
     if project == 1:
-        used.add(("i", pin_row("D4")))
         board(svg, used)
-        lx, ly = COLX["h"] - 6, ry(BOARD_ROW) + 2
-        svg.add(f'<circle cx="{lx}" cy="{ly}" r="7" fill="#4ea8de" stroke="#fff" stroke-width="2"/>')
-        leader(svg, lx, ly, LX - 8, ry(11))
-        callout(svg, LX, ry(11), [("Blue light on", "#111"), ("the board, pin D4", PIN_TXT), ("No wires!", PIN_TXT)])
+        lx, ly = builtin_led()
+        svg.add(f'<circle cx="{lx}" cy="{ly}" r="{18 if BIG else 13}" fill="#4ea8de" fill-opacity="0.35"/>')
+        svg.add(f'<rect x="{lx-8}" y="{ly-5}" width="16" height="10" rx="2" fill="#5bc0ff" stroke="#fff" stroke-width="2"/>')
+        ty = ry(9)
+        leader(svg, lx + 8, ly - 6, LX - 8, ty + 4)
+        callout(svg, LX, ty, [("The tiny blue light", "#111"), ("on the silver chip", "#111"), ("blinks.", "#111"),
+                              ("No wires needed!", PIN_TXT)])
+        svg.text(LX, ty + 4 * ((30 if BIG else 15) + 4) + 6, "(the code calls it D4)", 20 if BIG else 12, "start", "normal", "#666")
         return finish(svg, project, boxes, RAIL["L+"] - 40)
 
     # Project 2: board GND -> rail, ROLL (D5), white LED (D7)
@@ -303,6 +312,7 @@ VB = {}
 def pin_map(project):
     """Where each right-header pin sits in the drawing, for slide arrows."""
     pins = {n: [COLX["i"], ry(pin_row(n))] for n in dict.fromkeys(RIGHT_PINS) if n not in ("GND", "3V3")}
+    pins["LED"] = list(builtin_led())
     return {"viewBox": VB[project], "pins": pins}
 
 

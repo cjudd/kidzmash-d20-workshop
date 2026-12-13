@@ -22,9 +22,9 @@ Each project keeps the wires from the one before, so you only add a few each tim
 
 ## Project 1: Blink
 
-No wiring. The blue light is already on the board (pin D4).
+No wiring. The tiny blue light on the silver chip (top corner, by the gold antenna) blinks. The code calls it D4 because it is wired to the same pin inside the board.
 
-![The ESP8266 board: the blue light is wired to D4](img/wiring-p1.svg)
+![The ESP8266 board: the tiny blue light on the silver chip is circled](img/wiring-p1.svg)
 
 ## Project 2: Button light
 
