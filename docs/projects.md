@@ -6,7 +6,7 @@ Every project has three levels. Everyone does the **core**. Finished early? Try 
 | Project | Core (everyone) | Level up | Boss level |
 |---------|-----------------|----------|------------|
 | 1. Blink | Blink the board's blue light | Change the speed | Flash your initials in Morse code |
-| 2. Button light | Hold ROLL, the white LED lights | Toggle: press once for on, again for off | Count presses on the Serial Monitor and discover button bounce |
+| 2. Button light | Hold ROLL, the white LED lights | Toggle: press once for on, again for off | Count your button presses. Does the board ever count one press as two? Find out why! |
 | 3. Hello KidzMash | Find the screen at 0x3C, then say "Hello KidzMash" | Your name in big centered text | A scrolling banner |
 | 4. Roll a D20 | ROLL shows 1 to 20; white LED on a 20, blue on a 1 | Show "CRITICAL!" and "FUMBLE" | Hold to keep rolling, and debounce with `millis()` |
 | 5. Dice bag | Dragon intro, then DIE-TYPE picks D2 to D20 and ROLL rolls it | The dragon breathes fire to reveal every roll | Draw your own sprite, or roll 10,000 times and graph it: is it fair? |

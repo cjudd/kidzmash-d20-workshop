@@ -14,7 +14,7 @@
       - and YOUR code is running on a real computer chip.
 
   WIRING
-    None! The light is already on the board, connected to pin D4.
+    None! The tiny blue light on the silver chip is already wired to D4 inside.
     Surprise: this light is wired "backwards". LOW turns it ON.
 
   TRY IT
@@ -33,7 +33,7 @@
 */
 
 // A "constant" is a name for a number that never changes.
-// D4 is the label printed next to the pin on the board.
+// The tiny blue light on the silver chip is wired to D4 inside the board.
 const int LED_PIN = D4;     // the on-board blue LED is wired to D4
 // How long the light stays on (and off), in milliseconds.
 // LEVEL UP: change this number, upload again, and watch what happens.

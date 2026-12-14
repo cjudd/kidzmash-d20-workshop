@@ -17,14 +17,16 @@ Each project keeps the wires from the one before, so you only add a few each tim
   **blue (-)** is the **GND rail**. Every part's ground wire goes to the blue rail.
 - In each row, the 5 holes **a to e** are joined, and the 5 holes **f to j** are joined.
   Holes across the middle gap are not.
-- Each button sits across the middle gap. Each LED's long leg (+) goes in the row
-  that's wired to the board pin.
+- Buttons and LEDs sit on the right side (columns **f to j**) with their legs in two
+  different rows. A button's two rows are one row apart: one row is wired to the board
+  pin, the other to the blue (-) rail. Each LED's long leg (+) goes in the row that's
+  wired to the board pin.
 
 ## Project 1: Blink
 
-No wiring. The blue light is already on the board (pin D4).
+No wiring. The tiny blue light on the silver chip (top corner, by the gold antenna) blinks. The code calls it D4 because it is wired to the same pin inside the board.
 
-![The ESP8266 board: the blue light is wired to D4](img/wiring-p1.svg)
+![The ESP8266 board: the tiny blue light on the silver chip is circled](img/wiring-p1.svg)
 
 ## Project 2: Button light
 

@@ -31,10 +31,10 @@
   LEVEL UP:   Make it a TOGGLE: press once for ON, press again for OFF.
               Hint: remember the last button state in a variable and only
               act when it changes from HIGH to LOW.
-  BOSS LEVEL: Count presses and print the count on the Serial Monitor
-              (Tools > Serial Monitor, 115200 baud). Press ONCE. Does the
-              count sometimes jump by 2 or 3? That is "button bounce": the
-              metal contacts wobble for a few milliseconds. How could you fix it?
+  BOSS LEVEL: Count your button presses. Does the board ever count one
+              press as two? Find out why! Print the count on the Serial
+              Monitor (Tools > Serial Monitor, 115200 baud) and press ONCE.
+              Stuck on the why? Ask a helper about "button bounce".
   ----------------------------------------------------------------
 */
 

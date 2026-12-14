@@ -12,7 +12,7 @@ bottom, columns a-e | f-j, power rails on both sides):
   - The right-hand rails carry 3V3 (+, from the board's 3V3 pin, row 30) and
     GND (-, from the board's GND pin, row 29).
   - Parts sit in rows 1-14: OLED pins in column c (rows 2-5), LEDs in column h,
-    buttons straddling the centre channel.
+    small 4-leg buttons on the f-j side, legs in two rows like the LEDs.
 Each project keeps the parts from the one before.
 """
 import sys
@@ -133,6 +133,12 @@ def board(svg, used):
             svg.text(COLX[col] + dx, ry(r) + 6, n, (19 if BIG else 15) if hot else 12, anchor, "bold", "#ffd166" if hot else "#cfcfcf")
 
 
+def builtin_led():
+    """The ESP-12E's own blue LED: top-right corner of the module, above the metal can (GPIO2 = D4 inside)."""
+    mx2, my1 = COLX["f"] + 0.9 * P, ry(BOARD_ROW) - 0.4 * P
+    return mx2 - 16, my1 + 5
+
+
 def plug(svg, x, y):
     svg.add(f'<rect x="{x-6}" y="{y-6}" width="12" height="12" rx="2" fill="#555"/>')
 
@@ -172,14 +178,18 @@ def led(svg, r_long, r_short, fill):
 
 
 def button(svg, r1, r2, cap):
-    """Tactile button straddling the centre channel: legs in e/f of rows r1 and r2."""
-    x1, x2, y1, y2 = COLX["e"], COLX["f"], ry(r1), ry(r2)
-    svg.add(f'<rect x="{x1-9}" y="{y1-9}" width="{x2-x1+18}" height="{y2-y1+18}" rx="5" fill="#2f2f2f" stroke="#111" stroke-width="2"/>')
-    svg.add(f'<circle cx="{(x1+x2)/2}" cy="{(y1+y2)/2}" r="{(y2-y1)/2.4}" fill="{cap}" stroke="#111" stroke-width="2"/>')
-    for xx in (x1, x2):
+    """Small 4-leg button (6 mm) on the f-j side, like Chris's build: legs in columns g and i
+    of rows r1 and r2 (one empty row between). Inside, the legs are joined across a row, so
+    pressing joins row r1 to row r2. If it is turned the wrong way the rows are always joined."""
+    xg, xi, y1, y2 = COLX["g"], COLX["i"], ry(r1), ry(r2)
+    pad = 0.35 * P
+    svg.add(f'<rect x="{xg-pad}" y="{y1-pad}" width="{xi-xg+2*pad}" height="{y2-y1+2*pad}" rx="5" fill="#2f2f2f" stroke="#111" stroke-width="2"/>')
+    for xx in (xg, xi):
         for yy in (y1, y2):
-            svg.add(f'<circle cx="{xx}" cy="{yy}" r="5" fill="#9aa0a6"/>')
-    return (x1 + x2) / 2, (y1 + y2) / 2
+            svg.add(f'<rect x="{xx-5}" y="{yy-5}" width="10" height="10" rx="2" fill="#9aa0a6"/>')
+    cx, cy = (xg + xi) / 2, (y1 + y2) / 2
+    svg.add(f'<circle cx="{cx}" cy="{cy}" r="{(y2-y1)/2.6}" fill="{cap}" stroke="#111" stroke-width="2"/>')
+    return cx, cy
 
 
 OLED_X1 = None
@@ -218,12 +228,15 @@ def diagram(project):
     OX = COLX["c"] - 15.5 * P                              # left edge of the OLED module
 
     if project == 1:
-        used.add(("i", pin_row("D4")))
         board(svg, used)
-        lx, ly = COLX["h"] - 6, ry(BOARD_ROW) + 2
-        svg.add(f'<circle cx="{lx}" cy="{ly}" r="7" fill="#4ea8de" stroke="#fff" stroke-width="2"/>')
-        leader(svg, lx, ly, LX - 8, ry(11))
-        callout(svg, LX, ry(11), [("Blue light on", "#111"), ("the board, pin D4", PIN_TXT), ("No wires!", PIN_TXT)])
+        lx, ly = builtin_led()
+        svg.add(f'<circle cx="{lx}" cy="{ly}" r="{18 if BIG else 13}" fill="#4ea8de" fill-opacity="0.35"/>')
+        svg.add(f'<rect x="{lx-8}" y="{ly-5}" width="16" height="10" rx="2" fill="#5bc0ff" stroke="#fff" stroke-width="2"/>')
+        ty = ry(9)
+        leader(svg, lx + 8, ly - 6, LX - 8, ty + 4)
+        callout(svg, LX, ty, [("The tiny blue light", "#111"), ("on the silver chip", "#111"), ("blinks.", "#111"),
+                              ("No wires needed!", PIN_TXT)])
+        svg.text(LX, ty + 4 * ((30 if BIG else 15) + 4) + 6, "(the code calls it D4)", 20 if BIG else 12, "start", "normal", "#666")
         return finish(svg, project, boxes, RAIL["L+"] - 40)
 
     # Project 2: board GND -> rail, ROLL (D5), white LED (D7)
@@ -303,6 +316,7 @@ VB = {}
 def pin_map(project):
     """Where each right-header pin sits in the drawing, for slide arrows."""
     pins = {n: [COLX["i"], ry(pin_row(n))] for n in dict.fromkeys(RIGHT_PINS) if n not in ("GND", "3V3")}
+    pins["LED"] = list(builtin_led())
     return {"viewBox": VB[project], "pins": pins}
 
 
